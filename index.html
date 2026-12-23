@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+        integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <title>Tetherlite</title>
+    <style>
+        :root {
+            --warm-beigue: #EAE2D6;
+            --soft-ivory: #FBF9F6;
+            --pure-white: #ffff;
+            --deep-obsidian-black: #111111;
+            --champagne-gold: #C5A059;
+        }
+
+        @font-face {
+            font-family: Playfair;
+            src: url(assets/Inter,Playfair_Display/Playfair_Display/PlayfairDisplay-VariableFont_wght.ttf);
+        }
+
+        @font-face {
+            font-family: Inter;
+            src: url(assets/Inter,Playfair_Display/Inter/Inter-VariableFont_opsz,wght.ttf);
+        }
+
+        * {
+            padding: 0;
+            margin: 0;
+        }
+
+        .parent-container {
+            padding: 0px 100px;
+        }
+
+        .bar {
+            background: #111;
+            color: #fff;
+            overflow: hidden;
+            white-space: nowrap;
+            font: 500 11px/36px Inter, sans-serif;
+            letter-spacing: .12em;
+        }
+
+        .bar p {
+            display: inline-block;
+            margin: 0;
+            padding-left: 100%;
+            animation: slide 18s linear infinite;
+        }
+
+        .bar:hover p {
+            animation-play-state: paused;
+        }
+
+        @keyframes slide {
+            to {
+                transform: translateX(-100%);
+            }
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        .navbar-left img {
+            width: 100px;
+        }
+
+        .navbar-mid {
+            display: flex;
+            justify-content: space-evenly;
+            gap: 40px;
+            padding: 5px 10px;
+        }
+
+        .navbar-mid a {
+            color: var(--deep-obsidian-black);
+            text-decoration: none;
+            transition: all ease-in-out 0.3s;
+            font-size: 14px;
+            font-family: Inter;
+        }
+
+        .navbar-mid a:hover {
+            transform: scale(1.1, 1.1);
+            color: var(--champagne-gold);
+        }
+
+        .navbar-right button {
+            display: flex;
+            align-items: center;
+            background-color: var(--deep-obsidian-black);
+            padding: 15px 10px;
+            width: max-content;
+            gap: 5px;
+            border: 1px solid var(--champagne-gold);
+            border-radius: 5px;
+            color: var(--champagne-gold);
+            cursor: pointer;
+            transition: all ease-in-out 0.4s;
+        }
+
+        .navbar-right button:hover {
+            background-color: var(--champagne-gold);
+            color: white;
+            border: 1px solid transparent;
+        }
+
+        .hero-sec {
+            position: relative;
+            min-height: 85vh;
+            padding: 60px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 20px;
+
+            /* Semi-opaque dark overlay on top of your background image */
+            background-image:
+                linear-gradient(to right,
+                    rgba(10, 10, 12, 0.82) 0%,
+                    rgba(10, 10, 12, 0.55) 55%,
+                    rgba(10, 10, 12, 0.30) 100%),
+                url("assets/images/background-hero-menu.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #ffffff;
+        }
+
+        .hero-sec-1 {
+            display: flex;
+            gap: 5px;
+            background-color: var(--deep-obsidian-black);
+            padding: 15px;
+            border-radius: 20px;
+            border: 1px solid var(--champagne-gold);
+            font-family: Inter;
+            align-items: baseline;
+        }
+
+        .hero-sec-1 p {
+            font-size: 12px;
+        }
+
+        .hero-sec-1 i {
+            color: gold;
+            /* align-self: center; */
+            font-size: 10px;
+        }
+
+        .hero-sec-2 h1 {
+            font-family: Playfair;
+            font-size: 70px;
+        }
+
+        .hero-sec-2 span {
+            font-style: italic;
+        }
+
+        .hero-sec-3 {
+            font-size: 20px;
+            font-family: Inter;
+            font-weight: 300;
+            opacity: 50%;
+        }
+
+        .hero-sec-4 {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .hero-sec-4 .shop-btn-sec-4 {
+            color: var(--pure-white);
+            font-family: Inter;
+            background-color: var(--deep-obsidian-black);
+            padding: 15px 20px;
+            border: 1px solid var(--champagne-gold);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all ease-in-out 0.3s;
+            font-weight: 600;
+        }
+
+        .hero-sec-4 .shop-btn-sec-4:hover {
+            background-color: var(--champagne-gold);
+            color: var(--deep-obsidian-black);
+            border: 1px solid var(--champagne-gold);
+        }
+
+        .hero-sec-4 .explore-btn-sec-4 {
+            color: var(--pure-white);
+            font-family: Inter;
+            background-color: transparent;
+            padding: 15px 20px;
+            border: 1px solid #777;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all ease-in-out 0.3s;
+            font-weight: 600;
+        }
+
+        .hero-sec-4 .explore-btn-sec-4:hover {
+            color: var(--champagne-gold);
+            border: 1px solid var(--champagne-gold);
+        }
+        .section-1{
+            display: flex;
+            flex-direction: column;
+            padding: 20px 40px;
+            gap: 30px;
+            background-color: var(--warm-beigue);
+        }
+        .section-1 .sec-1-upper-con{
+            word-spacing: 12px;
+            letter-spacing: 6px;
+            display: flex;
+            justify-content: center;
+            font-family: Inter;
+            font-size: 13px;
+        }
+        .section-1 .sec-1-lower-con{
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+        .section-1 .sec-1-lower-con a{
+            color: black;
+            text-decoration: none;
+            font-size: 20px;
+            letter-spacing: 4px;
+            transition: all ease-in-out 0.3s;
+        }
+        .section-1 .sec-1-lower-con a:hover{
+            color: var(--champagne-gold);
+        }
+        .sec-2-upper-con{
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .section-2{
+            display: flex;
+            flex-direction: column;
+            padding: 50px;
+            background-color: var(--soft-ivory);
+        }
+        .section-2 .sec-2-upper-con-lower-con{
+            display: flex;
+            gap: 50px;
+            justify-content:center;
+            align-items: center;
+        }
+        .sec-2-upper-con-lower-con button{
+            color: var(--deep-obsidian-black);
+            padding:10px 15px;
+            border: 1px solid var(--champagne-gold);
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all ease-in-out 0.3s;
+        }
+        .sec-2-upper-con-lower-con button:hover{
+            color: var(--champagne-gold);
+            background-color: var(--deep-obsidian-black);
+        }
+        .sec-2-lower-con{
+            background-color: var(--warm-beigue);
+        }
+        .sec-2-lower-cons-cards-sec img{
+            width: 500px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mercury-con">
+        <div class="bar">
+            <p>FREE SHIPPING OVER <b style="color:#C5A059">$40</b> &nbsp;•&nbsp; USE CODE <b
+                    style="color:#C5A059">FIRST10</b> FOR 10% OFF &nbsp;•&nbsp; LIFETIME WARRANTY</p>
+        </div>
+
+    </div>
+    <div class="parent-container">
+        <div class="header-container">
+            <div class="navbar">
+                <div class="navbar-left">
+                    <img src="assets/logo/tether-logo.png" alt="Tether-logo" title="Tether">
+                </div>
+                <div class="navbar-mid">
+                    <a href="#">Shop</a>
+                    <a href="#">Setups</a>
+                    <a href="#">Reviews</a>
+                </div>
+                <div class="navbar-right">
+                    <button><span><i class="fa-solid fa-bag-shopping"></i></span><span
+                            style="color: var(--pure-white);">Bag</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-sec">
+        <div class="hero-sec-1">
+            <span>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+            </span>
+            <p>4.9 / 5 FROM 3,100+ SETUPS</p>
+        </div>
+
+        <div class="hero-sec-2">
+            <h1>Order,<span style="color: var(--champagne-gold);">Elevated.</span></h1>
+        </div>
+
+        <div class="hero-sec-3">Reusable matte-finish liquid silicone cable ties, weighted magnetic cord <br> drops,
+            and architectural desk organizers crafted for serene, clutter-free <br> spaces.</div>
+
+        <div class="hero-sec-4">
+            <button class="shop-btn-sec-4">SHOP COLLECTIONS</button>
+            <button class="explore-btn-sec-4">EXPLORE SETUPS</button>
+        </div>
+    </div>
+
+    <div class="section-1">
+        <div class="sec-1-upper-con">
+            <p>AS FEATURED IN</p>
+        </div>
+        <div class="sec-1-lower-con">
+            <a href="#" style="font-family: Playfair; ">WireCutter</a>
+            <a href="#" style="font-family: Inter; font-style: italic;">GEAR PATROL</a>
+            <a href="#" style="font-family: Inter; ">The Verge</a>
+            <a href="#" style="font-family: Playfair; font-style: italic;">Design Milk</a>
+        </div>
+    </div>
+
+    <div class="section-2">
+        <div class="sec-2-upper-con">
+            <div class="sec-2-upper-con-upper-con">
+                <p style="color: var(--champagne-gold); font-family: Inter ; letter-spacing: 4px; font-size: 13px; font-weight: 600;">THE COLLECTION</p>
+            </div>
+            <div class="sec-2-upper-con-mid-con">
+                <p style="font-size: 34px; font-family: Playfair; font-weight: 600;">Curated Essentials</p>
+            </div>
+            <div class="sec-2-upper-con-lower-con">
+                <button>ALL</button>
+                <button>SILICONE TIES</button>
+                <button>DESK ORGANIZERS</button>
+                <button>TRAVEL KITS</button>
+                <button>APPLIANCE CLIPS</button>
+                <select style="color: var(--deep-obsidian-black); background-color: var(--champagne-gold); padding: 10px; border-radius: 15px; border: 1px solid var(--champagne-gold);">
+                    <option selected disabled>Sort: Featured</option>
+                    <option>Low - high</option>
+                    <option>high - Low</option>
+                </select>
+            </div>
+        </div>
+        <div class="sec-2-lower-con">
+            <div class="sec-2-lower-cons-cards-sec">
+                <div class="sec-2-lower-cons-cards-sec-upper">
+                    <img src="assets/images/image-1.jpeg" alt="image">
+                </div>
+                <div class="sec-2-lower-cons-cards-sec-upper"></div>
+                <div class="sec-2-lower-cons-cards-sec-upper"></div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
