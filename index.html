@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tether Events — Luxury Event Booking & Ticketing</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FBF9F6' stroke='%23C5A059' stroke-width='3'/%3E%3Cg fill='none' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%23111111' d='M22 22c-5-5-12 2-7 8l18 18c5 5 12-2 7-8L22 22z'/%3E%3Cpath stroke='%23C5A059' d='M42 22c5-5 12 2 7 8L31 48c-5 5-12-2-7-8l18-18z'/%3E%3C/g%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
@@ -79,7 +80,7 @@
             background: rgba(251, 249, 246, 0.96);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-subtle);
-            padding: 12px 5%;
+            padding: 10px 5%;
         }
 
         .navbar-custom {
@@ -90,12 +91,13 @@
         }
 
         .brand-logo {
-            display: flex;
+            display: inline-flex;
             align-items: center;
+            gap: 10px;
             text-decoration: none;
             color: var(--deep-obsidian-black);
             font-family: 'Playfair Display', serif;
-            font-size: clamp(20px, 3.5vw, 26px);
+            font-size: clamp(20px, 3.2vw, 25px);
             font-weight: 700;
             letter-spacing: 0.08em;
             flex-shrink: 0;
@@ -103,6 +105,14 @@
 
         .brand-logo span {
             color: var(--champagne-gold);
+        }
+
+        .brand-logo-img {
+            height: 42px;
+            width: auto;
+            max-width: 130px;
+            object-fit: contain;
+            border-radius: 6px;
         }
 
         .nav-links {
@@ -620,12 +630,29 @@
             border-top: 2px solid var(--champagne-gold);
         }
 
+        .footer-logo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--soft-ivory);
+            color: var(--deep-obsidian-black);
+            padding: 6px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--champagne-gold);
+        }
+
+        .footer-logo-badge img {
+            height: 36px;
+            width: auto;
+            object-fit: contain;
+        }
+
         .footer-brand {
             font-family: 'Playfair Display', serif;
-            font-size: 26px;
+            font-size: 22px;
             font-weight: 700;
-            letter-spacing: 0.1em;
-            color: var(--pure-white);
+            letter-spacing: 0.08em;
+            color: var(--deep-obsidian-black);
         }
 
         .footer-brand span {
@@ -805,6 +832,10 @@
                 padding: 10px 4%;
             }
 
+            .brand-logo-img {
+                height: 36px;
+            }
+
             .hero-sec {
                 padding: 44px 5%;
                 min-height: 62vh;
@@ -841,7 +872,9 @@
 
     <header class="site-header">
         <div class="navbar-custom">
-            <a href="#" class="brand-logo">TETHER<span>.</span></a>
+            <a href="#" class="brand-logo">
+                <img class="brand-logo-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 64'%3E%3Cg fill='none' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%23111111' d='M22 22c-5-5-12 2-7 8l18 18c5 5 12-2 7-8L22 22z'/%3E%3Cpath stroke='%23C5A059' d='M42 22c5-5 12 2 7 8L31 48c-5 5-12-2-7-8l18-18z'/%3E%3C/g%3E%3Ctext x='64' y='38' font-family='Georgia, serif' font-size='22' font-weight='700' letter-spacing='3' fill='%23111111'%3ETETHER%3C/text%3E%3Ctext x='65' y='52' font-family='Arial, sans-serif' font-size='8' letter-spacing='2.2' fill='%23C5A059'%3EEVENTS%3C/text%3E%3C/svg%3E" alt="Tether Logo">
+            </a>
 
             <nav class="nav-links" id="navLinks">
                 <a href="#events">Events</a>
@@ -1006,7 +1039,10 @@
     <footer class="site-footer" id="footer">
         <div class="row g-4 mb-5">
             <div class="col-12 col-lg-4">
-                <div class="footer-brand mb-3">TETHER<span>.</span></div>
+                <div class="footer-logo-badge mb-3">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%23111111' d='M22 22c-5-5-12 2-7 8l18 18c5 5 12-2 7-8L22 22z'/%3E%3Cpath stroke='%23C5A059' d='M42 22c5-5 12 2 7 8L31 48c-5 5-12-2-7-8l18-18z'/%3E%3C/g%3E%3C/svg%3E" alt="Tether Logo">
+                    <div class="footer-brand">TETHER<span>.</span></div>
+                </div>
                 <p style="font-size: 13px; color: rgba(251,249,246,0.7); max-width: 320px; line-height: 1.7;">
                     Curated luxury event booking and digital ticketing for unforgettable live experiences.
                 </p>
