@@ -4,52 +4,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
-        integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer">
-    <title>Tetherlite</title>
+    <title>Tether Events — Luxury Event Booking & Ticketing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <style>
         :root {
-            --warm-beigue: #EAE2D6;
+            --warm-beige: #EAE2D6;
             --soft-ivory: #FBF9F6;
-            --pure-white: #ffff;
+            --pure-white: #FFFFFF;
             --deep-obsidian-black: #111111;
             --champagne-gold: #C5A059;
-        }
-
-        @font-face {
-            font-family: Playfair;
-            src: url(assets/Inter,Playfair_Display/Playfair_Display/PlayfairDisplay-VariableFont_wght.ttf);
-        }
-
-        @font-face {
-            font-family: Inter;
-            src: url(assets/Inter,Playfair_Display/Inter/Inter-VariableFont_opsz,wght.ttf);
+            --muted-text: #66635E;
+            --border-subtle: rgba(197, 160, 89, 0.28);
         }
 
         * {
             padding: 0;
             margin: 0;
+            box-sizing: border-box;
         }
 
-        .parent-container {
-            padding: 0px 100px;
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--soft-ivory);
+            color: var(--deep-obsidian-black);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        h1, h2, h3, .font-playfair {
+            font-family: 'Playfair Display', serif;
         }
 
         .bar {
-            background: #111;
-            color: #fff;
+            background: var(--deep-obsidian-black);
+            color: var(--pure-white);
             overflow: hidden;
             white-space: nowrap;
-            font: 500 11px/36px Inter, sans-serif;
-            letter-spacing: .12em;
+            font: 500 11px/38px 'Inter', sans-serif;
+            letter-spacing: 0.14em;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+            position: relative;
         }
 
         .bar p {
             display: inline-block;
             margin: 0;
             padding-left: 100%;
-            animation: slide 18s linear infinite;
+            animation: slide 22s linear infinite;
         }
 
         .bar:hover p {
@@ -62,318 +72,1311 @@
             }
         }
 
-        .navbar {
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+            background: rgba(251, 249, 246, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 12px 5%;
+        }
+
+        .navbar-custom {
             display: flex;
-            justify-content: space-evenly;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--deep-obsidian-black);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(20px, 3.5vw, 26px);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            flex-shrink: 0;
+        }
+
+        .brand-logo span {
+            color: var(--champagne-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
             align-items: center;
         }
 
-        .navbar-left img {
-            width: 100px;
-        }
-
-        .navbar-mid {
-            display: flex;
-            justify-content: space-evenly;
-            gap: 40px;
-            padding: 5px 10px;
-        }
-
-        .navbar-mid a {
+        .nav-links a {
             color: var(--deep-obsidian-black);
             text-decoration: none;
-            transition: all ease-in-out 0.3s;
-            font-size: 14px;
-            font-family: Inter;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 0.3s ease, transform 0.3s ease;
         }
 
-        .navbar-mid a:hover {
-            transform: scale(1.1, 1.1);
+        .nav-links a:hover {
             color: var(--champagne-gold);
+            transform: translateY(-1px);
         }
 
-        .navbar-right button {
+        .nav-actions {
             display: flex;
             align-items: center;
-            background-color: var(--deep-obsidian-black);
-            padding: 15px 10px;
-            width: max-content;
-            gap: 5px;
-            border: 1px solid var(--champagne-gold);
-            border-radius: 5px;
-            color: var(--champagne-gold);
-            cursor: pointer;
-            transition: all ease-in-out 0.4s;
+            gap: 8px;
+            flex-shrink: 0;
         }
 
-        .navbar-right button:hover {
+        .btn-obsidian {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--deep-obsidian-black);
+            color: var(--pure-white);
+            border: 1px solid var(--champagne-gold);
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-obsidian i {
+            color: var(--champagne-gold);
+            transition: color 0.3s ease;
+        }
+
+        .btn-obsidian:hover {
             background-color: var(--champagne-gold);
-            color: white;
-            border: 1px solid transparent;
+            color: var(--deep-obsidian-black);
+            border-color: var(--champagne-gold);
+        }
+
+        .btn-obsidian:hover i {
+            color: var(--deep-obsidian-black);
+        }
+
+        .btn-outline-luxury {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--deep-obsidian-black);
+            border: 1px solid var(--border-subtle);
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-outline-luxury:hover {
+            border-color: var(--champagne-gold);
+            color: var(--champagne-gold);
+        }
+
+        .cart-badge {
+            background: var(--champagne-gold);
+            color: var(--deep-obsidian-black);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            line-height: 1.2;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: 1px solid var(--border-subtle);
+            color: var(--deep-obsidian-black);
+            padding: 8px 11px;
+            border-radius: 6px;
+            font-size: 16px;
+            line-height: 1;
         }
 
         .hero-sec {
             position: relative;
-            min-height: 85vh;
-            padding: 60px 8%;
+            min-height: 78vh;
+            padding: clamp(48px, 8vw, 96px) 5%;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: flex-start;
-            gap: 20px;
-
-            /* Semi-opaque dark overlay on top of your background image */
+            gap: 22px;
             background-image:
                 linear-gradient(to right,
-                    rgba(10, 10, 12, 0.82) 0%,
-                    rgba(10, 10, 12, 0.55) 55%,
-                    rgba(10, 10, 12, 0.30) 100%),
-                url("assets/images/background-hero-menu.jpeg");
+                    rgba(17, 17, 17, 0.9) 0%,
+                    rgba(17, 17, 17, 0.68) 55%,
+                    rgba(17, 17, 17, 0.38) 100%),
+                url("https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1800&q=80");
             background-size: cover;
             background-position: center;
-            background-repeat: no-repeat;
-            color: #ffffff;
+            color: var(--pure-white);
         }
 
-        .hero-sec-1 {
-            display: flex;
-            gap: 5px;
-            background-color: var(--deep-obsidian-black);
-            padding: 15px;
-            border-radius: 20px;
+        .hero-badge {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            background: rgba(17, 17, 17, 0.82);
             border: 1px solid var(--champagne-gold);
-            font-family: Inter;
-            align-items: baseline;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
         }
 
-        .hero-sec-1 p {
-            font-size: 12px;
-        }
-
-        .hero-sec-1 i {
-            color: gold;
-            /* align-self: center; */
+        .hero-badge i {
+            color: var(--champagne-gold);
             font-size: 10px;
         }
 
-        .hero-sec-2 h1 {
-            font-family: Playfair;
-            font-size: 70px;
+        .hero-title {
+            font-size: clamp(36px, 7vw, 76px);
+            font-weight: 600;
+            line-height: 1.08;
+            max-width: 760px;
         }
 
-        .hero-sec-2 span {
+        .hero-title span {
+            color: var(--champagne-gold);
             font-style: italic;
         }
 
-        .hero-sec-3 {
-            font-size: 20px;
-            font-family: Inter;
+        .hero-subtitle {
+            font-size: clamp(14px, 2vw, 19px);
             font-weight: 300;
-            opacity: 50%;
+            color: rgba(251, 249, 246, 0.86);
+            max-width: 580px;
+            line-height: 1.65;
         }
 
-        .hero-sec-4 {
+        .hero-ctas {
             display: flex;
-            gap: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+            width: 100%;
+            max-width: 460px;
+            margin-top: 6px;
+        }
+
+        .btn-hero-primary,
+        .btn-hero-secondary {
+            display: inline-flex;
             align-items: center;
-        }
-
-        .hero-sec-4 .shop-btn-sec-4 {
-            color: var(--pure-white);
-            font-family: Inter;
-            background-color: var(--deep-obsidian-black);
-            padding: 15px 20px;
-            border: 1px solid var(--champagne-gold);
-            border-radius: 20px;
-            cursor: pointer;
-            transition: all ease-in-out 0.3s;
-            font-weight: 600;
-        }
-
-        .hero-sec-4 .shop-btn-sec-4:hover {
-            background-color: var(--champagne-gold);
-            color: var(--deep-obsidian-black);
-            border: 1px solid var(--champagne-gold);
-        }
-
-        .hero-sec-4 .explore-btn-sec-4 {
-            color: var(--pure-white);
-            font-family: Inter;
-            background-color: transparent;
-            padding: 15px 20px;
-            border: 1px solid #777;
-            border-radius: 20px;
-            cursor: pointer;
-            transition: all ease-in-out 0.3s;
-            font-weight: 600;
-        }
-
-        .hero-sec-4 .explore-btn-sec-4:hover {
-            color: var(--champagne-gold);
-            border: 1px solid var(--champagne-gold);
-        }
-        .section-1{
-            display: flex;
-            flex-direction: column;
-            padding: 20px 40px;
-            gap: 30px;
-            background-color: var(--warm-beigue);
-        }
-        .section-1 .sec-1-upper-con{
-            word-spacing: 12px;
-            letter-spacing: 6px;
-            display: flex;
             justify-content: center;
-            font-family: Inter;
-            font-size: 13px;
-        }
-        .section-1 .sec-1-lower-con{
-            display: flex;
-            justify-content: space-evenly;
-            align-items: center;
-        }
-        .section-1 .sec-1-lower-con a{
-            color: black;
+            padding: 13px 26px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
             text-decoration: none;
-            font-size: 20px;
-            letter-spacing: 4px;
-            transition: all ease-in-out 0.3s;
+            transition: all 0.3s ease;
+            text-align: center;
         }
-        .section-1 .sec-1-lower-con a:hover{
+
+        .btn-hero-primary {
+            background: var(--champagne-gold);
+            color: var(--deep-obsidian-black);
+            border: 1px solid var(--champagne-gold);
+        }
+
+        .btn-hero-primary:hover {
+            background: var(--pure-white);
+            border-color: var(--pure-white);
+            color: var(--deep-obsidian-black);
+        }
+
+        .btn-hero-secondary {
+            background: transparent;
+            color: var(--pure-white);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+        }
+
+        .btn-hero-secondary:hover {
+            border-color: var(--champagne-gold);
             color: var(--champagne-gold);
         }
-        .sec-2-upper-con{
+
+        .press-strip {
+            background-color: var(--warm-beige);
+            padding: 26px 5%;
+            border-bottom: 1px solid var(--border-subtle);
+            text-align: center;
+        }
+
+        .press-label {
+            font-size: 11px;
+            letter-spacing: 0.22em;
+            color: var(--muted-text);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .press-logos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 18px 36px;
+        }
+
+        .press-logos a {
+            color: var(--deep-obsidian-black);
+            text-decoration: none;
+            font-size: clamp(16px, 2.2vw, 20px);
+            letter-spacing: 0.08em;
+            opacity: 0.85;
+            transition: all 0.3s ease;
+        }
+
+        .press-logos a:hover {
+            color: var(--champagne-gold);
+            opacity: 1;
+        }
+
+        .section-padding {
+            padding: clamp(48px, 7vw, 84px) 5%;
+        }
+
+        .eyebrow {
+            color: var(--champagne-gold);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .section-heading {
+            font-size: clamp(26px, 4.5vw, 42px);
+            font-weight: 600;
+            color: var(--deep-obsidian-black);
+            margin-bottom: 8px;
+        }
+
+        .filter-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin: 26px 0 32px;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            background: var(--pure-white);
+            color: var(--deep-obsidian-black);
+            border: 1px solid var(--border-subtle);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--deep-obsidian-black);
+            color: var(--champagne-gold);
+            border-color: var(--deep-obsidian-black);
+        }
+
+        .sort-select {
+            background: var(--pure-white);
+            color: var(--deep-obsidian-black);
+            border: 1px solid var(--champagne-gold);
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .event-card {
+            background: var(--pure-white);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            overflow: hidden;
+            height: 100%;
             display: flex;
             flex-direction: column;
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(17, 17, 17, 0.08);
+            border-color: var(--champagne-gold);
+        }
+
+        .event-img-wrap {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            background: var(--warm-beige);
+            overflow: hidden;
+        }
+
+        .event-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .event-card:hover .event-img-wrap img {
+            transform: scale(1.06);
+        }
+
+        .event-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--deep-obsidian-black);
+            color: var(--champagne-gold);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 5px 10px;
+            border-radius: 999px;
+        }
+
+        .event-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .event-category {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--champagne-gold);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .event-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            font-weight: 600;
+            color: var(--deep-obsidian-black);
+            margin-bottom: 8px;
+        }
+
+        .event-meta {
+            font-size: 12px;
+            color: var(--muted-text);
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .event-meta i {
+            color: var(--champagne-gold);
+            width: 16px;
+        }
+
+        .event-desc {
+            font-size: 13px;
+            color: var(--muted-text);
+            line-height: 1.55;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .event-footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
             gap: 10px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(17, 17, 17, 0.06);
         }
-        .section-2{
+
+        .event-price {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--deep-obsidian-black);
+        }
+
+        .venue-section {
+            background-color: var(--warm-beige);
+        }
+
+        .venue-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            background: var(--deep-obsidian-black);
+        }
+
+        .venue-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.78;
+            transition: transform 0.5s ease, opacity 0.4s ease;
+        }
+
+        .venue-card:hover img {
+            transform: scale(1.06);
+            opacity: 0.65;
+        }
+
+        .venue-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(17, 17, 17, 0.9), transparent 65%);
+            padding: 22px;
             display: flex;
             flex-direction: column;
-            padding: 50px;
-            background-color: var(--soft-ivory);
+            justify-content: flex-end;
+            color: var(--pure-white);
         }
-        .section-2 .sec-2-upper-con-lower-con{
+
+        .venue-overlay h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(20px, 2.5vw, 24px);
+            margin-bottom: 6px;
+        }
+
+        .venue-overlay p {
+            font-size: 13px;
+            color: rgba(251, 249, 246, 0.8);
+            margin: 0;
+        }
+
+        .review-card {
+            background: var(--pure-white);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 24px;
+            height: 100%;
+        }
+
+        .review-stars {
+            color: var(--champagne-gold);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .review-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-style: italic;
+            line-height: 1.55;
+            color: var(--deep-obsidian-black);
+            margin-bottom: 16px;
+        }
+
+        .review-author {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .site-footer {
+            background: var(--deep-obsidian-black);
+            color: var(--soft-ivory);
+            padding: 56px 5% 28px;
+            border-top: 2px solid var(--champagne-gold);
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--pure-white);
+        }
+
+        .footer-brand span {
+            color: var(--champagne-gold);
+        }
+
+        .site-footer a {
+            color: rgba(251, 249, 246, 0.72);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.25s ease;
+        }
+
+        .site-footer a:hover {
+            color: var(--champagne-gold);
+        }
+
+        .newsletter-input {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            color: var(--pure-white);
+            padding: 11px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(251, 249, 246, 0.5);
+        }
+
+        .offcanvas-luxury {
+            background: var(--soft-ivory);
+            color: var(--deep-obsidian-black);
+            border-left: 1px solid var(--champagne-gold);
+            width: min(100vw, 420px) !important;
+        }
+
+        .booking-item {
             display: flex;
-            gap: 50px;
-            justify-content:center;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(17, 17, 17, 0.08);
             align-items: center;
         }
-        .sec-2-upper-con-lower-con button{
-            color: var(--deep-obsidian-black);
-            padding:10px 15px;
-            border: 1px solid var(--champagne-gold);
+
+        .booking-item img {
+            width: 64px;
+            height: 64px;
+            flex-shrink: 0;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--border-subtle);
+            background: var(--pure-white);
+            border-radius: 4px;
+            font-weight: 700;
+            line-height: 1;
             cursor: pointer;
-            border-radius: 10px;
-            transition: all ease-in-out 0.3s;
         }
-        .sec-2-upper-con-lower-con button:hover{
-            color: var(--champagne-gold);
-            background-color: var(--deep-obsidian-black);
+
+        .modal-luxury .modal-content {
+            background: var(--soft-ivory);
+            border: 1px solid var(--champagne-gold);
+            border-radius: 16px;
+            overflow: hidden;
         }
-        .sec-2-lower-con{
-            background-color: var(--warm-beigue);
+
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 20px;
         }
-        .sec-2-lower-cons-cards-sec img{
-            width: 500px;
+
+        .auth-tab {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 12px 8px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted-text);
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .auth-tab.active {
+            color: var(--deep-obsidian-black);
+            border-bottom-color: var(--champagne-gold);
+        }
+
+        .form-control-luxury {
+            background: var(--pure-white);
+            border: 1px solid rgba(17, 17, 17, 0.16);
+            padding: 11px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .form-control-luxury:focus {
+            outline: none;
+            border-color: var(--champagne-gold);
+            box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.18);
+        }
+
+        @media (max-width: 991px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--soft-ivory);
+                flex-direction: column;
+                padding: 20px;
+                gap: 16px;
+                border-bottom: 1px solid var(--champagne-gold);
+                box-shadow: 0 12px 24px rgba(17, 17, 17, 0.08);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .hero-sec {
+                min-height: 68vh;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .filter-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .sort-select {
+                width: 100%;
+            }
+
+            .hero-ctas a {
+                flex: 1 1 100%;
+            }
+
+            .btn-label-desktop {
+                display: none;
+            }
+
+            .btn-obsidian,
+            .btn-outline-luxury {
+                padding: 9px 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .bar {
+                font-size: 10px;
+                line-height: 34px;
+            }
+
+            .site-header {
+                padding: 10px 4%;
+            }
+
+            .hero-sec {
+                padding: 44px 5%;
+                min-height: 62vh;
+            }
+
+            .event-footer {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .event-footer .btn-obsidian {
+                width: 100%;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-form button {
+                width: 100%;
+            }
+
+            .modal-luxury .modal-content {
+                padding: 20px !important;
+            }
         }
     </style>
 </head>
 
 <body>
-    <div class="mercury-con">
-        <div class="bar">
-            <p>FREE SHIPPING OVER <b style="color:#C5A059">$40</b> &nbsp;•&nbsp; USE CODE <b
-                    style="color:#C5A059">FIRST10</b> FOR 10% OFF &nbsp;•&nbsp; LIFETIME WARRANTY</p>
-        </div>
-
+    <div class="bar">
+        <p>EARLY BIRD PASSES LIVE NOW &nbsp;•&nbsp; USE CODE <b style="color:#C5A059">EVENT10</b> FOR 10% OFF YOUR BOOKING &nbsp;•&nbsp; INSTANT E-TICKETS &amp; VIP ACCESS</p>
     </div>
-    <div class="parent-container">
-        <div class="header-container">
-            <div class="navbar">
-                <div class="navbar-left">
-                    <img src="assets/logo/tether-logo.png" alt="Tether-logo" title="Tether">
-                </div>
-                <div class="navbar-mid">
-                    <a href="#">Shop</a>
-                    <a href="#">Setups</a>
-                    <a href="#">Reviews</a>
-                </div>
-                <div class="navbar-right">
-                    <button><span><i class="fa-solid fa-bag-shopping"></i></span><span
-                            style="color: var(--pure-white);">Bag</span></button>
-                </div>
+
+    <header class="site-header">
+        <div class="navbar-custom">
+            <a href="#" class="brand-logo">TETHER<span>.</span></a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#events">Events</a>
+                <a href="#venues">Venues</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#footer">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="btn-outline-luxury" id="authBtn" data-bs-toggle="modal" data-bs-target="#authModal" aria-label="Member Login">
+                    <i class="fa-regular fa-user"></i>
+                    <span class="btn-label-desktop" id="authBtnText">Login</span>
+                </button>
+                <button class="btn-obsidian" data-bs-toggle="offcanvas" data-bs-target="#bookingDrawer" aria-label="Bookings">
+                    <i class="fa-solid fa-ticket"></i>
+                    <span class="btn-label-desktop">Bookings</span>
+                    <span class="cart-badge" id="bookingCount">0</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
             </div>
         </div>
-    </div>
+    </header>
 
-    <div class="hero-sec">
-        <div class="hero-sec-1">
+    <section class="hero-sec">
+        <div class="hero-badge">
             <span>
                 <i class="fa-solid fa-star"></i>
                 <i class="fa-solid fa-star"></i>
                 <i class="fa-solid fa-star"></i>
                 <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
             </span>
-            <p>4.9 / 5 FROM 3,100+ SETUPS</p>
+            <span>4.9 / 5 from 12,000+ Attendees</span>
         </div>
 
-        <div class="hero-sec-2">
-            <h1>Order,<span style="color: var(--champagne-gold);">Elevated.</span></h1>
-        </div>
+        <h1 class="hero-title">Moments, <span>Curated.</span></h1>
 
-        <div class="hero-sec-3">Reusable matte-finish liquid silicone cable ties, weighted magnetic cord <br> drops,
-            and architectural desk organizers crafted for serene, clutter-free <br> spaces.</div>
+        <p class="hero-subtitle">
+            Reserve exclusive seats to luxury galas, live concerts, executive summits, and private culinary experiences—all in one seamless booking platform.
+        </p>
 
-        <div class="hero-sec-4">
-            <button class="shop-btn-sec-4">SHOP COLLECTIONS</button>
-            <button class="explore-btn-sec-4">EXPLORE SETUPS</button>
+        <div class="hero-ctas">
+            <a href="#events" class="btn-hero-primary">Explore Events</a>
+            <a href="#venues" class="btn-hero-secondary">Featured Venues</a>
         </div>
-    </div>
+    </section>
 
-    <div class="section-1">
-        <div class="sec-1-upper-con">
-            <p>AS FEATURED IN</p>
+    <section class="press-strip">
+        <div class="press-label">Official Partner Of</div>
+        <div class="press-logos">
+            <a href="#venues" class="font-playfair">Grand Pavilion</a>
+            <a href="#venues" style="font-style: italic; font-weight: 600;">ART BASEL</a>
+            <a href="#venues" style="font-weight: 600;">Luxe Gala</a>
+            <a href="#venues" class="font-playfair" style="font-style: italic;">Encore Live</a>
         </div>
-        <div class="sec-1-lower-con">
-            <a href="#" style="font-family: Playfair; ">WireCutter</a>
-            <a href="#" style="font-family: Inter; font-style: italic;">GEAR PATROL</a>
-            <a href="#" style="font-family: Inter; ">The Verge</a>
-            <a href="#" style="font-family: Playfair; font-style: italic;">Design Milk</a>
-        </div>
-    </div>
+    </section>
 
-    <div class="section-2">
-        <div class="sec-2-upper-con">
-            <div class="sec-2-upper-con-upper-con">
-                <p style="color: var(--champagne-gold); font-family: Inter ; letter-spacing: 4px; font-size: 13px; font-weight: 600;">THE COLLECTION</p>
+    <section class="section-padding" id="events">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2">
+            <div>
+                <div class="eyebrow">Upcoming Schedule</div>
+                <h2 class="section-heading">Featured Events</h2>
             </div>
-            <div class="sec-2-upper-con-mid-con">
-                <p style="font-size: 34px; font-family: Playfair; font-weight: 600;">Curated Essentials</p>
-            </div>
-            <div class="sec-2-upper-con-lower-con">
-                <button>ALL</button>
-                <button>SILICONE TIES</button>
-                <button>DESK ORGANIZERS</button>
-                <button>TRAVEL KITS</button>
-                <button>APPLIANCE CLIPS</button>
-                <select style="color: var(--deep-obsidian-black); background-color: var(--champagne-gold); padding: 10px; border-radius: 15px; border: 1px solid var(--champagne-gold);">
-                    <option selected disabled>Sort: Featured</option>
-                    <option>Low - high</option>
-                    <option>high - Low</option>
-                </select>
-            </div>
+            <p class="text-muted mb-0" style="font-size: 14px;">Instant digital pass delivery upon confirmation.</p>
         </div>
-        <div class="sec-2-lower-con">
-            <div class="sec-2-lower-cons-cards-sec">
-                <div class="sec-2-lower-cons-cards-sec-upper">
-                    <img src="assets/images/image-1.jpeg" alt="image">
+
+        <div class="filter-toolbar">
+            <div class="filter-pills" id="filterPills">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="Concerts">Concerts</button>
+                <button class="filter-btn" data-category="Galas">Galas</button>
+                <button class="filter-btn" data-category="Workshops">Workshops</button>
+                <button class="filter-btn" data-category="Summits">Summits</button>
+            </div>
+
+            <select class="sort-select" id="sortSelect">
+                <option value="featured">Sort: Featured</option>
+                <option value="low-high">Price: Low to High</option>
+                <option value="high-low">Price: High to Low</option>
+            </select>
+        </div>
+
+        <div class="row g-4" id="eventGrid"></div>
+    </section>
+
+    <section class="section-padding venue-section" id="venues">
+        <div class="text-center mb-4 mb-md-5">
+            <div class="eyebrow">Signature Locations</div>
+            <h2 class="section-heading">Explore by Venue</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-4">
+                <div class="venue-card">
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80" alt="The Grand Ballroom">
+                    <div class="venue-overlay">
+                        <h4>The Grand Ballroom</h4>
+                        <p>Black-tie galas, award nights & private banquets.</p>
+                    </div>
                 </div>
-                <div class="sec-2-lower-cons-cards-sec-upper"></div>
-                <div class="sec-2-lower-cons-cards-sec-upper"></div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="venue-card">
+                    <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=900&q=80" alt="Horizon Amphitheater">
+                    <div class="venue-overlay">
+                        <h4>Horizon Amphitheater</h4>
+                        <p>Acoustic evenings, live symphonies & headline concerts.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="venue-card">
+                    <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80" alt="Atelier Convention Hall">
+                    <div class="venue-overlay">
+                        <h4>Atelier Convention Hall</h4>
+                        <p>Design summits, founder keynotes & creative workshops.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="reviews">
+        <div class="text-center mb-4 mb-md-5">
+            <div class="eyebrow">Guest Experiences</div>
+            <h2 class="section-heading">Verified Reviews</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-4">
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-quote">"Booking VIP passes for the Winter Symphony took under a minute. The check-in was effortless."</p>
+                    <div class="review-author">Areeba K. — Verified Guest</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-quote">"Every event curated on Tether feels exclusive and well-organized. Easily my favorite booking platform."</p>
+                    <div class="review-author">Bilal M. — Verified Guest</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-quote">"Attended the Culinary Masterclass last weekend—amazing venue, seamless ticketing, zero hassle."</p>
+                    <div class="review-author">Sara R. — Verified Guest</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer" id="footer">
+        <div class="row g-4 mb-5">
+            <div class="col-12 col-lg-4">
+                <div class="footer-brand mb-3">TETHER<span>.</span></div>
+                <p style="font-size: 13px; color: rgba(251,249,246,0.7); max-width: 320px; line-height: 1.7;">
+                    Curated luxury event booking and digital ticketing for unforgettable live experiences.
+                </p>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6 class="text-uppercase mb-3" style="font-size:12px; letter-spacing:0.14em; color:var(--champagne-gold);">Events</h6>
+                <div class="d-flex flex-column gap-2">
+                    <a href="#events">Concerts</a>
+                    <a href="#events">Galas</a>
+                    <a href="#events">Workshops</a>
+                    <a href="#events">Summits</a>
+                </div>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6 class="text-uppercase mb-3" style="font-size:12px; letter-spacing:0.14em; color:var(--champagne-gold);">Support</h6>
+                <div class="d-flex flex-column gap-2">
+                    <a href="#reviews">Reviews</a>
+                    <a href="#venues">Venues</a>
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#authModal">Member Login</a>
+                </div>
+            </div>
+            <div class="col-12 col-lg-4">
+                <h6 class="text-uppercase mb-3" style="font-size:12px; letter-spacing:0.14em; color:var(--champagne-gold);">VIP Guestlist</h6>
+                <p style="font-size:13px; color:rgba(251,249,246,0.7);">Get 10% off your first booking with code <strong style="color:var(--champagne-gold);">EVENT10</strong>.</p>
+                <form class="d-flex gap-2 newsletter-form" onsubmit="event.preventDefault(); alert('You are on the VIP guestlist!'); this.reset();">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                    <button type="submit" class="btn-obsidian">Join</button>
+                </form>
+            </div>
+        </div>
+        <div class="pt-4 border-top border-secondary border-opacity-25 text-center" style="font-size:12px; color:rgba(251,249,246,0.5);">
+            © 2026 Tether Events. All rights reserved.
+        </div>
+    </footer>
+
+    <div class="offcanvas offcanvas-end offcanvas-luxury" tabindex="-1" id="bookingDrawer">
+        <div class="offcanvas-header border-bottom" style="border-color: var(--border-subtle) !important;">
+            <h5 class="offcanvas-title font-playfair fw-bold">Your Bookings</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="bookingItems" class="flex-grow-1 overflow-auto">
+                <p class="text-muted text-center py-5" style="font-size:14px;">No tickets reserved yet.</p>
+            </div>
+
+            <div class="pt-3 border-top" style="border-color: var(--border-subtle) !important;">
+                <div class="d-flex gap-2 mb-3">
+                    <input type="text" id="promoInput" class="form-control-luxury" placeholder="Promo code (EVENT10)">
+                    <button class="btn-outline-luxury" id="applyPromoBtn">Apply</button>
+                </div>
+                <div class="d-flex justify-content-between mb-1" style="font-size:13px;">
+                    <span>Subtotal</span>
+                    <span id="bookingSubtotal">$0.00</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2" style="font-size:13px; color:var(--champagne-gold);">
+                    <span>Discount</span>
+                    <span id="bookingDiscount">-$0.00</span>
+                </div>
+                <div class="d-flex justify-content-between mb-3 fw-bold" style="font-size:16px;">
+                    <span>Total</span>
+                    <span id="bookingTotal">$0.00</span>
+                </div>
+                <button class="btn-obsidian w-100 py-3" id="checkoutBtn">Confirm Booking</button>
             </div>
         </div>
     </div>
+
+    <div class="modal fade modal-luxury" id="authModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="font-playfair fw-bold mb-0">Member Access</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="tabLogin" type="button">Log In</button>
+                    <button class="auth-tab" id="tabSignup" type="button">Create Account</button>
+                </div>
+
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Email Address</label>
+                        <input type="email" class="form-control-luxury" id="loginEmail" placeholder="you@example.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Password</label>
+                        <input type="password" class="form-control-luxury" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-obsidian w-100 py-3 mt-2">Log In</button>
+                </form>
+
+                <form id="signupForm" style="display:none;">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Full Name</label>
+                        <input type="text" class="form-control-luxury" id="signupName" placeholder="Your Name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Email Address</label>
+                        <input type="email" class="form-control-luxury" placeholder="you@example.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Create Password</label>
+                        <input type="password" class="form-control-luxury" placeholder="At least 6 characters" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn-obsidian w-100 py-3 mt-2">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const events = [
+            {
+                id: 1,
+                title: "Midnight Jazz & Candlelight Gala",
+                category: "Galas",
+                date: "Jan 18, 2027 • 8:00 PM",
+                venue: "The Grand Ballroom",
+                price: 95,
+                tag: "VIP Selling Fast",
+                desc: "An intimate black-tie evening featuring live quartet jazz, champagne reception, and a curated three-course dinner.",
+                img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 2,
+                title: "Winter Symphony Orchestra Live",
+                category: "Concerts",
+                date: "Jan 25, 2027 • 7:30 PM",
+                venue: "Horizon Amphitheater",
+                price: 75,
+                tag: "Popular",
+                desc: "A breathtaking orchestral performance under the stars featuring timeless classical compositions and modern scores.",
+                img: "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 3,
+                title: "Artisan Culinary Masterclass",
+                category: "Workshops",
+                date: "Feb 02, 2027 • 4:00 PM",
+                venue: "Atelier Studio",
+                price: 60,
+                tag: "Limited Seats",
+                desc: "Hands-on fine dining techniques led by award-winning chefs, complete with tastings and recipe cards.",
+                img: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 4,
+                title: "Global Design & Tech Summit",
+                category: "Summits",
+                date: "Feb 12, 2027 • 9:00 AM",
+                venue: "Atelier Convention Hall",
+                price: 120,
+                tag: "Early Bird",
+                desc: "Full-day access to keynote talks, panel discussions, and executive networking lounges.",
+                img: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 5,
+                title: "Rooftop Sunset Acoustic Night",
+                category: "Concerts",
+                date: "Feb 20, 2027 • 6:30 PM",
+                venue: "Skyline Terrace",
+                price: 55,
+                tag: "New",
+                desc: "Unplugged indie performances overlooking the city skyline with craft mocktails and lounge seating.",
+                img: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 6,
+                title: "Luxury Brand Strategy Workshop",
+                category: "Workshops",
+                date: "Mar 05, 2027 • 1:00 PM",
+                venue: "Atelier Studio",
+                price: 85,
+                tag: "Pro Track",
+                desc: "Interactive session covering visual storytelling, hospitality branding, and modern customer experience.",
+                img: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        let bookings = [];
+        let activeCategory = 'all';
+        let activeSort = 'featured';
+        let promoApplied = false;
+
+        function renderEvents() {
+            const grid = document.getElementById('eventGrid');
+            let filtered = activeCategory === 'all'
+                ? [...events]
+                : events.filter(ev => ev.category === activeCategory);
+
+            if (activeSort === 'low-high') filtered.sort((a, b) => a.price - b.price);
+            if (activeSort === 'high-low') filtered.sort((a, b) => b.price - a.price);
+
+            grid.innerHTML = filtered.map(ev => `
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="event-card">
+                        <div class="event-img-wrap">
+                            <span class="event-tag">${ev.tag}</span>
+                            <img src="${ev.img}" alt="${ev.title}">
+                        </div>
+                        <div class="event-body">
+                            <div class="event-category">${ev.category}</div>
+                            <h3 class="event-title">${ev.title}</h3>
+                            <div class="event-meta">
+                                <span><i class="fa-regular fa-calendar"></i> ${ev.date}</span>
+                                <span><i class="fa-solid fa-location-dot"></i> ${ev.venue}</span>
+                            </div>
+                            <p class="event-desc">${ev.desc}</p>
+                            <div class="event-footer">
+                                <span class="event-price">$${ev.price.toFixed(2)}</span>
+                                <button class="btn-obsidian" onclick="bookEvent(${ev.id})">
+                                    <i class="fa-solid fa-ticket"></i> Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function bookEvent(id) {
+            const ev = events.find(e => e.id === id);
+            const existing = bookings.find(item => item.id === id);
+            if (existing) {
+                existing.qty++;
+            } else {
+                bookings.push({ ...ev, qty: 1 });
+            }
+            updateBookings();
+            const drawer = new bootstrap.Offcanvas(document.getElementById('bookingDrawer'));
+            drawer.show();
+        }
+
+        function changeQty(id, delta) {
+            const item = bookings.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                bookings = bookings.filter(i => i.id !== id);
+            }
+            updateBookings();
+        }
+
+        function updateBookings() {
+            const countEl = document.getElementById('bookingCount');
+            const itemsEl = document.getElementById('bookingItems');
+            const subtotalEl = document.getElementById('bookingSubtotal');
+            const discountEl = document.getElementById('bookingDiscount');
+            const totalEl = document.getElementById('bookingTotal');
+
+            const totalQty = bookings.reduce((sum, i) => sum + i.qty, 0);
+            const subtotal = bookings.reduce((sum, i) => sum + i.price * i.qty, 0);
+            const discount = promoApplied ? subtotal * 0.1 : 0;
+            const total = Math.max(0, subtotal - discount);
+
+            countEl.textContent = totalQty;
+            subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+            discountEl.textContent = `-$${discount.toFixed(2)}`;
+            totalEl.textContent = `$${total.toFixed(2)}`;
+
+            if (bookings.length === 0) {
+                itemsEl.innerHTML = `<p class="text-muted text-center py-5" style="font-size:14px;">No tickets reserved yet.</p>`;
+                return;
+            }
+
+            itemsEl.innerHTML = bookings.map(item => `
+                <div class="booking-item">
+                    <img src="${item.img}" alt="${item.title}">
+                    <div class="flex-grow-1">
+                        <div class="fw-semibold" style="font-size:13px;">${item.title}</div>
+                        <div class="text-muted" style="font-size:11px;">${item.date}</div>
+                        <div class="text-muted" style="font-size:12px;">$${item.price.toFixed(2)} per pass</div>
+                        <div class="d-flex align-items-center gap-2 mt-2">
+                            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                            <span style="font-size:13px; font-weight:600;">${item.qty}</span>
+                            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.querySelectorAll('#filterPills .filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#filterPills .filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeCategory = btn.dataset.category;
+                renderEvents();
+            });
+        });
+
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+            activeSort = e.target.value;
+            renderEvents();
+        });
+
+        document.getElementById('applyPromoBtn').addEventListener('click', () => {
+            const code = document.getElementById('promoInput').value.trim().toUpperCase();
+            if (code === 'EVENT10') {
+                promoApplied = true;
+                updateBookings();
+                alert('Promo code EVENT10 applied! 10% off your booking.');
+            } else {
+                alert('Invalid promo code. Try EVENT10.');
+            }
+        });
+
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            if (bookings.length === 0) {
+                alert('Please select at least one event pass.');
+                return;
+            }
+            alert('Booking confirmed! Your digital passes have been reserved.');
+            bookings = [];
+            promoApplied = false;
+            document.getElementById('promoInput').value = '';
+            updateBookings();
+        });
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('open');
+        });
+
+        document.querySelectorAll('#navLinks a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+
+        const tabLogin = document.getElementById('tabLogin');
+        const tabSignup = document.getElementById('tabSignup');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+
+        tabLogin.addEventListener('click', () => {
+            tabLogin.classList.add('active');
+            tabSignup.classList.remove('active');
+            loginForm.style.display = 'block';
+            signupForm.style.display = 'none';
+        });
+
+        tabSignup.addEventListener('click', () => {
+            tabSignup.classList.add('active');
+            tabLogin.classList.remove('active');
+            signupForm.style.display = 'block';
+            loginForm.style.display = 'none';
+        });
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const name = email.split('@')[0];
+            document.getElementById('authBtnText').textContent = name;
+            bootstrap.Modal.getInstance(document.getElementById('authModal')).hide();
+        });
+
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value.trim();
+            document.getElementById('authBtnText').textContent = name || 'Account';
+            bootstrap.Modal.getInstance(document.getElementById('authModal')).hide();
+        });
+
+        renderEvents();
+        updateBookings();
+    </script>
 </body>
 
 </html>
